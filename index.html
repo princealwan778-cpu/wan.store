@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>DiamondStore - Beli Diamond Game Termurah</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      color: #eef5ff;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    /* Container utama */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Header & navigasi sederhana */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo i {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #FFD166, #F4A261);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF, #B0C4FF);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .badge {
+      background: rgba(255, 209, 102, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+    }
+
+    .badge i {
+      margin-right: 6px;
+      color: #FFD166;
+    }
+
+    /* Hero / info */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #fff, #bdd4ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #9aa9c7;
+      max-width: 550px;
+      margin: 0.75rem auto 0;
+    }
+
+    /* Grid paket diamond */
+    .diamond-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    /* Kartu produk */
+    .card {
+      background: rgba(18, 25, 45, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.5rem 1.2rem 1.8rem;
+      text-align: center;
+      transition: all 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 209, 102, 0.5);
+      background: rgba(25, 34, 58, 0.85);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .card.selected {
+      border: 2px solid #FFD166;
+      background: linear-gradient(145deg, #1e2a3e, #15202e);
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.3);
+    }
+
+    .diamond-icon {
+      font-size: 3rem;
+      color: #FFD966;
+      margin-bottom: 1rem;
+    }
+
+    .amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .amount small {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #b9c8ff;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0.8rem 0;
+      color: #F4F6FF;
+    }
+
+    .price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #b9c8ff;
+    }
+
+    .badge-save {
+      background: #2ecc71;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #0a0f1e;
+    }
+
+    /* Form section */
+    .form-section {
+      background: rgba(12, 18, 34, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-title i {
+      color: #FFD166;
+    }
+
+    .input-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #ccd9f0;
+    }
+
+    .input-group input, 
+    .input-group select {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: #0f1627;
+      border: 1px solid #2a3448;
+      border-radius: 1.5rem;
+      font-size: 1rem;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #FFD166;
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.3);
+    }
+
+    .row-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    /* Ringkasan belanja */
+    .summary {
+      background: #0a1020;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.8rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .total-text {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .total-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #FFD166;
+    }
+
+    .btn-buy {
+      background: linear-gradient(95deg, #FFB347, #FF8C42);
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 2.5rem;
+      color: #0a0f1e;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 0.5rem;
+      box-shadow: 0 10px 20px -5px rgba(255, 140, 66, 0.3);
+    }
+
+    .btn-buy:hover {
+      background: linear-gradient(95deg, #FF9F2E, #FF7518);
+      transform: scale(1.01);
+      box-shadow: 0 15px 25px -8px rgba(255, 140, 66, 0.5);
+    }
+
+    /* Toast notifikasi */
+    .toast {
+      visibility: hidden;
+      min-width: 260px;
+      background: #1f2a3e;
+      backdrop-filter: blur(12px);
+      color: #fff;
+      text-align: center;
+      border-radius: 40px;
+      padding: 12px 24px;
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      font-weight: 500;
+      border-left: 5px solid #FFD166;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      transition: visibility 0.2s, opacity 0.2s;
+      opacity: 0;
+    }
+
+    .toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: #6a7894;
+    }
+
+    @media (max-width: 640px) {
+      .row-2col {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .form-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-gem"></i>
+      <h1>Alwan Store</h1>
+    </div>
+    <div class="badge">
+      <i class="fas fa-bolt"></i> Instant Delivery • 100% Trusted
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h2>Topup Diamond & Voucher Game di Alwan Store</h2>
+    <p>Harga termurah, proses kilat, dan metode pembayaran aman. Pilih paket favoritmu!</p>
+  </div>
+
+  <!-- Daftar Paket Diamond (Game Items) -->
+  <div class="diamond-grid" id="diamondGrid">
+    <!-- Data akan di generate via JS, tapi untuk kemudahan saya buat dinamis via JS namun juga fallback, biar mudah diedit -->
+  </div>
+
+  <!-- Form & Detail Pembelian -->
+  <div class="form-section">
+    <div class="form-title">
+      <i class="fas fa-user-check"></i> 
+      <span>Informasi Akun & Detail Pembelian</span>
+    </div>
+
+    <div class="input-group">
+      <label><i class="fas fa-gamepad"></i> Pilih Game / Server</label>
+      <select id="gameSelect">
+        <option value="Mobile Legends">Mobile Legends (MLBB)</option>
+        <option value="Free Fire">Free Fire (FF)</option>
+        <option value="PUBG Mobile">PUBG Mobile</option>
+        <option value="Genshin Impact">Genshin Impact</option>
+        <option value="Call of Duty">Call of Duty Mobile</option>
+      </select>
+    </div>
+
+    <div class="row-2col">
+      <div class="input-group">
+        <label><i class="fas fa-id-card"></i> ID User / Username</label>
+        <input type="text" id="userId" placeholder="Contoh: 12345678 atau nickname" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label><i class="fas fa-server"></i> Server ID (opsional)</label>
+        <input type="text" id="serverId" placeholder="Server / Zone ID">
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label><i class="fas fa-envelope"></i> Email (kirim invoice)</label>
+      <input type="email" id="email" placeholder="email@example.com" autocomplete="off">
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="summary">
+      <span class="total-text"><i class="fas fa-shopping-cart"></i> Total Bayar</span>
+      <span class="total-price" id="totalPriceDisplay">Rp 0</span>
+    </div>
+
+    <button class="btn-buy" id="buyNowBtn">
+      <i class="fas fa-gem"></i> Beli Sekarang
+      <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+  <footer>
+    <i class="fas fa-shield-alt"></i> Transaksi aman & terenkripsi • Support 24/7
+  </footer>
+</div>
+
+<!-- Toast notifikasi -->
+<div id="toastMsg" class="toast">✨ Pesanan berhasil diproses!</div>
+
+<script>
+  // Data paket diamond (nama, jumlah diamond, harga, diskon/badge)
+  const diamondPackages = [
+    { id: 1, diamonds: 50, price: 12000, badge: "Hemat 5%", originalPrice: 13000 },
+    { id: 2, diamonds: 120, price: 27000, badge: "Best Deal", originalPrice: 30000 },
+    { id: 3, diamonds: 280, price: 59000, badge: "Populer", originalPrice: 65000 },
+    { id: 4, diamonds: 500, price: 99000, badge: "Diskon 15%", originalPrice: 116000 },
+    { id: 5, diamonds: 1020, price: 185000, badge: "Mega Hemat", originalPrice: 215000 },
+    { id: 6, diamonds: 2150, price: 359000, badge: "Bonus 5%", originalPrice: 390000 }
+  ];
+
+  let selectedPackageId = 1; // default pilih paket 50 diamond
+
+  // Fungsi render grid diamond
+  function renderDiamondGrid() {
+    const gridContainer = document.getElementById('diamondGrid');
+    if (!gridContainer) return;
+
+    gridContainer.innerHTML = '';
+    diamondPackages.forEach(pkg => {
+      const card = document.createElement('div');
+      card.className = `card ${selectedPackageId === pkg.id ? 'selected' : ''}`;
+      card.setAttribute('data-id', pkg.id);
+      
+      // Format harga rupiah
+      const formattedPrice = formatRupiah(pkg.price);
+      const originalFormatted = formatRupiah(pkg.originalPrice);
+      
+      card.innerHTML = `
+        <div class="diamond-icon"><i class="fas fa-gem"></i></div>
+        <div class="amount">${pkg.diamonds} <small>Diamond</small></div>
+        <div class="price">${formattedPrice}<span> /paket</span></div>
+        <div class="badge-save">⚡ ${pkg.badge}</div>
+        <div style="font-size: 0.75rem; margin-top: 8px; text-decoration: line-through; opacity:0.6;">${originalFormatted}</div>
+      `;
+      
+      card.addEventListener('click', (e) => {
+        // update selected
+        selectedPackageId = pkg.id;
+        renderDiamondGrid();  // re-render untuk update highlight
+        updateTotalPrice();   // update total harga di ringkasan
+      });
+      
+      gridContainer.appendChild(card);
+    });
+  }
+
+  // Fungsi format rupiah
+  function formatRupiah(amount) {
+    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(amount);
+  }
+
+  // Update total harga berdasarkan paket yang dipilih
+  function updateTotalPrice() {
+    const selectedPkg = diamondPackages.find(p => p.id === selectedPackageId);
+    if (selectedPkg) {
+      const totalPriceSpan = document.getElementById('totalPriceDisplay');
+      if (totalPriceSpan) totalPriceSpan.innerText = formatRupiah(selectedPkg.price);
+    } else {
+      document.getElementById('totalPriceDisplay').innerText = formatRupiah(0);
+    }
+  }
+
+  // fungsi show toast
+  function showToast(message, isError = false) {
+    const toast = document.getElementById('toastMsg');
+    toast.textContent = message || (isError ? "❌ Gagal, cek data!" : "✨ Pesanan berhasil diproses!");
+    toast.style.borderLeftColor = isError ? "#e74c3c" : "#FFD166";
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  // fungsi validasi input form
+  function validateForm() {
+    const userId = document.getElementById('userId').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!userId) {
+      showToast("❌ Masukkan ID User / Username terlebih dahulu!", true);
+      return false;
+    }
+    if (userId.length < 3) {
+      showToast("❌ ID User minimal 3 karakter", true);
+      return false;
+    }
+    if (!email) {
+      showToast("❌ Email tidak boleh kosong", true);
+      return false;
+    }
+    const emailPattern = /^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/;
+    if (!emailPattern.test(email)) {
+      showToast("❌ Format email tidak valid", true);
+      return false;
+    }
+    return true;
+  }
+
+  // Fungsi utama proses pembelian (simulasi)
+  function processPurchase() {
+    if (!validateForm()) return;
+
+    const selectedPkg = diamondPackages.find(p => p.id === selectedPackageId);
+    if (!selectedPkg) {
+      showToast("⚠️ Paket tidak ditemukan", true);
+      return;
+    }
+
+    const game = document.getElementById('gameSelect').value;
+    const userId = document.getElementById('userId').value.trim();
+    const serverId = document.getElementById('serverId').value.trim() || "-";
+    const email = document.getElementById('email').value.trim();
+    const totalPrice = selectedPkg.price;
+
+    // Data pesanan untuk ditampilkan (simulasi invoice)
+    const orderDetails = {
+      game: game,
+      diamond: selectedPkg.diamonds,
+      userId: userId,
+      server: serverId,
+      email: email,
+      total: formatRupiah(totalPrice),
+      date: new Date().toLocaleString('id-ID')
+    };
+
+    // Simulasi sukses (bisa diintegrasikan dengan API nantinya)
+    console.log("Order detail:", orderDetails);
+    
+    // Tampilkan pesan sukses dengan detail singkat
+    let successMessage = `🎉 Pembelian ${orderDetails.diamond} Diamond untuk ${orderDetails.game} berhasil!\nID: ${userId} | Total: ${orderDetails.total}\nBukti dikirim ke ${email}`;
+    showToast("✅ Pesanan diterima! Cek email untuk invoice.", false);
+    
+    // Alert opsional sebagai notifikasi detail (namun tidak mengganggu UX)
+    setTimeout(() => {
+      alert(successMessage + "\n\nTerima kasih telah berbelanja di Alwan Store!");
+    }, 200);
+    
+    // Reset optional: tidak menghapus form agar user bisa lanjut beli lagi, hanya bersihkan ID? tidak perlu.
+    // Namun kita bisa kosongkan pilihan? lebih baik biarkan user memilih lagi.
+    // opsional: reset userId & serverId? Tidak disarankan biarkan jika ingin topup lain.
+    // saya biarkan saja, hanya memberi notifikasi.
+  }
+
+  // Event listener untuk tombol beli
+  const buyBtn = document.getElementById('buyNowBtn');
+  if (buyBtn) {
+    buyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      processPurchase();
+    });
+  }
+
+  // Saat game atau input berubah, tidak perlu update harga, tetapi kita tetap akan ada pemantauan update total jika paket berubah
+  // Juga tambahkan event input di email / user id untuk validasi live opsional, namun tidak wajib
+  
+  // Inisialisasi
+  function init() {
+    renderDiamondGrid();
+    updateTotalPrice();
+    // tambahkan juga event pada select game biar tidak ada efek samping, hanya mempengaruhi info.
+    // opsional tambahkan style jika diperlukan
+  }
+  
+  init();
+
+  // opsional, ketika ada perubahan pilihan game atau email tidak mempengaruhi total harga, jadi tidak perlu.
+  // tapi jika user ingin refresh total saat ganti paket sudah handle di card click.
+  // Jika ingin menambah interaksi lain (misal hover dll) sudah baik.
+  // untuk mengupdate total saat ada perubahan di paket, fungsi sudah oke.
+</script>
+</body>
+</html>
